@@ -44,7 +44,7 @@ glimpse(clean_sod)
 ```
 
 ##3 - Basic Analysis & Data Limits: 
-This data showcases every House employee, intern, and contractor who is receiving taxpayer money during a given set of months. The data also tells us where the money is going, how much of it is invested in staff salary, technology upgrads, travel expenses, etc. 
+This data showcases every House employee, intern, and contractor who is receiving taxpayer money during a given set of months. The data also tells us where the money is going, how much of it is invested in staff salary, technology upgrades, travel expenses, etc. 
 
 ```{r}
 clean_sod |>
