@@ -1,0 +1,66 @@
+---
+title: "McCombie Final"
+output: html_notebook
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+##1 - Five questions (altered):
+  Which members in competing districts heavily increased spending on printing and digital communications in the months leading to the midterm elections?
+
+  How much did the House of Representatives spend on upgrades to security compared to other years?
+
+  Which offices and committees had the highest staff turnover rates?
+
+  Which administrative titles had the highest amounts of total overtime pay?
+
+  Which offices are heavily utilizing their intern allowance?
+ 
+```{r}
+library(tidyverse)
+library(janitor)
+library(lubridate)
+```
+##2 - Clean Data: 
+```{r}
+raw_sod <- read_csv("data/sod.detail.grid.csv")
+```
+
+
+```{r }
+clean_sod <- raw_sod |>
+  clean_names() |>
+  filter(sort_sequence == "DETAIL") |>
+  mutate(
+    amount = as.numeric(str_remove_all(amount, "[\\$,]")),
+    transaction_date = dmy(transaction_date),
+    perform_start_dt = dmy(perform_start_dt),
+    perform_end_dt   = dmy(perform_end_dt),
+    across(c(organization, program, sort_subtotal_description, vendor_name, description),
+           ~ str_squish(str_to_upper(.)))
+  )
+
+glimpse(clean_sod)
+```
+
+##3 - Basic Analysis & Data Limits: 
+This data showcases every House employee, intern, and contractor who is receiving taxpayer money during a given set of months. The data also tells us where the money is going, how much of it is invested in staff salary, technology upgrads, travel expenses, etc. 
+
+```{r}
+clean_sod |>
+  group_by(sort_subtotal_description) |>
+  summarise(total = sum(amount, na.rm = TRUE)) |>
+  arrange(desc(total))
+sum(is.na(clean_sod$vendor_id))
+sum(clean_sod$amount < 0, na.rm = TRUE)
+
+clean_sod |>
+  mutate(source_definition = case_when(
+    data_source == "GL" ~ "General Ledger (Payroll & Internal Transfers)",
+    data_source == "AP" ~ "Accounts Payable (Vendors & Reimbursements)",
+    data_source == "AR" ~ "Accounts Receivable (Refunds & Credits)"
+  ))
+
+```
+
+
