@@ -3,7 +3,9 @@ title: "McCombie Final"
 output: html_notebook
 ---
 
-This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code.
+
+# Milestone 2
 
 ##1 - Five questions (altered):
   Which members in competing districts heavily increased spending on printing and digital communications in the months leading to the midterm elections?
@@ -63,4 +65,41 @@ clean_sod |>
 
 ```
 
+#Milestone 3
+
+#Question #1 - Which members in competing districts heavily increased spending on printing and digital communications in the months leading to the midterm elections?
+
+```{r}
+comms_data <- clean_sod |>
+  filter(
+    program == "OFFICIAL EXPENSES OF MEMBERS",
+    sort_subtotal_description %in% c("PRINTING AND REPRODUCTION", "FRANKED MAIL") |
+      str_detect(description, "ADVERTIS|WEB DEV|DIGITAL|BROADCAST")
+  )
+
+comms_data |>
+  count(organization, wt = amount, sort = TRUE) |>
+  slice_head(n = 15)
+
+comms_data |>
+  filter(perform_start_dt >= "2026-01-01", perform_start_dt <= "2026-09-30") |>
+  count(month(perform_start_dt), wt = amount)
+```
+
+#Question #2 - How much did the House of Representatives spend on upgrades to security compared to other years?
+
+```{r}
+security_data <- clean_sod |>
+  filter(str_detect(program, "SECUR") | str_detect(description, "SECUR"))
+
+security_data |>
+  count(fiscal_year_or_legislative_year, program, wt = amount, sort = TRUE)
+
+security_data |>
+  count(fiscal_year_or_legislative_year, wt = amount)
+```
+
+#Summary
+
+The data is showing me that the top three members in competing districts heavily increasing spending on printing and digital communications are Dina Titus, Thomas H. Kean Jr., and Tim Moore, who all spent roughly $350,000+. The lowest increase was Jimmy Gomez with only $232,000. The majority of the money was spent in the 8th month leading up to the election, with over $11M dollars being spent across campaigns. Compared to Fiscal Year 2025, the House of Representative spent roughly $9M more dollars on upgrades to security in 2026. In Fiscal Year 2026, the House of Representatives spent the most money on security, with $9,015,460.24.
 
