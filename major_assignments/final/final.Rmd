@@ -93,6 +93,9 @@ comms_data |>
   filter(perform_start_dt >= ymd("2026-01-01"), perform_start_dt <= ymd("2026-09-30")) |>
   count(month = month(perform_start_dt), wt = amount)
 ```
+#Data Summary:
+
+This is the strongest story I've gathered from this data set. Federal law prohibits members from using taxpayer funds for mass mailings during the blackout period. The spike in August shows how lawmakers maximise outreach until right before the deadline, an advantage that challengers can't exactly replication. 
 
 #Question #2 - How much did the House of Representatives spend on upgrades to security compared to other years?
 
@@ -106,6 +109,10 @@ security_data |>
 security_data |>
   count(fiscal_year_or_legislative_year, wt = amount)
 ```
+#Data Summary
+
+The smaller FY2025 figure heavily reflects the leftover FY2025 bills paid during summer 2026, not the full FY2025 security budgets. If I were to report this, I need to bring the full 2025 security budget before immediately assuming there was a $9 million increase.
+
 
 #Summary
 
@@ -134,7 +141,9 @@ turnover <- clean_sod |>
 
 turnover |> slice_head(n = 15)
 ```
+#Data Summary:
 
+High turnover is often due to workplace culture, burnout, or political turbulence before an election. However, the SOD only shows when a payroll record stopped during this specific quarter. It doesn't necessarily distinguish between resignations, promotions, transfers, etc. 
 
 #Question #4 - Which administrative titles had the highest amounts of total overtime pay?
 
@@ -152,7 +161,9 @@ overtime <- clean_sod |>
 
 overtime |> slice_head(n = 15)
 ```
+#Data Summary:
 
+This flips the common perception of congressional spending. Most overtime taxpayer dollars aren't going to high-profile staffers, but to operational workforce. Tracking whether overtime spikes correlate with late-night legislation could be an interesting route to take for a separate piece. 
 
 #Question #5 - Which offices are heavily utilizing their intern allowance?
 
@@ -168,9 +179,30 @@ intern_use <- clean_sod |>
 
 intern_use |> slice_head(n = 15)
 ```
+#Data Summary:
+
+Congress created paid intern allowances to make Hill internships more equitable for students who can't afford unpaid work in D.C. Offices are spending almost all of their quarterly allowance on investing in paid opportunities, which leaves me to wonder if they're relying on unpaid interns or just hiring fewer overall.
 
 #Updated Summary and Findings
 
 This data is showing how the House is spending their taxpayer money leading up to the midterms. The spike in funding for competitive communications happened right before a 60-day blackout, banning taxpaying mass mailers. Roughly $9M was spent on security in 2026. The smaller number in 2025 are derived from left over bills paid during summer 2026. Taxpayer resources are heavily used right before the election, the biggest being the $11M spend on ads in August. Overtime hours are usually given to operational roles like security, IT, and clerks, rather than legislative aides. 
 
-Taxpayer resources are heavily used right before the election, the biggest being the $11M spend on ads in August
+Taxpayer resources are heavily used right before the election, the biggest being the $11M spend on ads in August.
+
+#Milestone 5
+
+#Final Story Memo
+
+Members of the House of Representatives are spent more than $11 million in taxpayer funds on printing and digital communication in August 2026 alone. This was merely weeks federal laws barred the House from using official funds for mass mailings before the elections. At the top of the spending were representatives from competing districts, including Reps. Dina Titus, Thomas H. Kean Jr., and Tim More, each of them spending over $350,000 on communications. This analysis of the SOD, totaling in over $490M dollars, provides a timely look at how these modern campaigns blend traditional campaigning with digital advertisements right up to the 60-day blackout line. This is alongside a separate $9 million 2026 spending on security. I am pitching a sharp story on the August communication spending to show taxpayers how their dollars function within the elections. 
+
+Filtering official member expenses for printing, franked mail, advertising, web development, and other digital and broadcast work shows a spike in August surpassing $11 million across the House. Along with the top spenders stated above, Rep. Jimmy Gomez posted the lowest total among the group at $232,000. House security-related spending reached $9 million in 2026. This beats the large gap in 2025 due to its timing, the smaller 2025 total reflect leftover bills paid during summer 2026 rather than the full 2025 security budget, something worth pursuing separately. 
+
+Overtime pay skews toward operational roles, security, IT, and clerks, rather than legislative aides, underscoring the labor behind the scenes to keep the House running during an election year. Turnover and intern-allowance data provide useful context on office management and workforce stability across the offices. 
+
+Some of the strengths that come with this story is that it covers of 100,000 transactions across payroll and internal transfers, the data has been cleaned to become reliable for tracing payments to specific employees, and the data is directly published by the House, providing me with primary figures. 
+
+The limitations that come with this story is that this dataset captures a specific reporting window heavily weighted toward LY2026 and FY2026. There are many fewers rows from LY2025 and FY2025. Comparing data year by year cannot be fully done without the complete arvchive. The data file contains roughly 4,000 negative transactions that must be looked at carefully so gross payments can't be overstated. Finally, the data tells us who was paid, how much, and when, no whether whether someone crossed a the line from simple service to hard campaigning, or reasoning as to why a staffer left the office. 
+
+I would verify my findings in several ways. First, I would like to pull data from previous years (2022, 2024), to search for similar spikes around the same time heading up to the election. I would also reach out with specific line-item totals and dates to the necessary communications directors regarding spending breakdowns. Finally, I would confirm if any August 2026 spending covered performance dates inside the blackout window by double-checking the House Rules on blackouts. 
+
+I would interview spokespeople for the top-spending offices, campaign-finance experts, and constituents in several districts, allowing me to put mailers, newsletters, and digital ads side by side with the taxpayer price tag. I would collect actual copies of taxpayer-funded mailers from the House Communications Standards Commission. To make it real for readers, I would open with an example of an ad landing across a voter's feed in late august, attaching the cost of it per the SOD, and include a graphic showing the ramp-up in communications spending before the blackout wall.
